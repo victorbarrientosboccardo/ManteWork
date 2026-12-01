@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-title" content="MANTEWORK">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
 <style>
 /* ══ TOKENS — Manual Normas Gráficas Invictum v2.15 ══ */
 :root{
@@ -928,43 +928,100 @@ footer{background:var(--navy);margin-top:80px}
   </div>
 </div>
 
-<!-- ══════════ FOOTER ══════════ -->
+<!-- ══════════ FOOTER ESTÁNDAR INVICTUM v1 ══════════ -->
 </main>
-<footer>
-  <div class="foot-top">
-    <div>
-      <div class="brand"><svg width="38" height="38" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><polygon points="32,3 57.1,17.5 57.1,46.5 32,61 6.9,46.5 6.9,17.5" fill="#b8975a"/><polygon points="41.5,15.5 51,32 41.5,48.5 22.5,48.5 13,32 22.5,15.5" fill="#0d1b2a"/><polygon points="38.5,20.7 45,32 38.5,43.3 25.5,43.3 19,32 25.5,20.7" fill="#2a9d8f"/></svg><span class="bname" style="color:#ffffff">Mante<b style="color:var(--green)">Work</b></span></div>
-      <p class="foot-brand" style="font-size:13.5px;color:#6A8AAE;margin-top:12px;line-height:1.7;max-width:320px">Portal de validación oficial del canal de empleos técnicos mineros de Chile. Solo trabajo técnico minero.</p>
-    </div>
-    <div>
-      <h4 style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px">Navegación</h4>
-      <span class="fl-link" onclick="go('home')">Inicio</span>
-      <span class="fl-link" onclick="go('especialidades')">Especialidades técnicas</span>
-      
-
-    </div>
-    <div>
-      <h4 style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px">Contacto</h4>
-      <span class="fl-link">+56 9 6594 5170</span>
-    </div>
-    <div>
-      <h4 style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px">Legal</h4>
-      <span class="fl-link" onclick="verLegal('privacidad')">Política de privacidad</span>
-      <span class="fl-link" onclick="verLegal('terminos')">Términos y condiciones</span>
-      <span class="fl-link" onclick="verLegal('contenidos')">Política de contenidos</span>
-      <span class="fl-link" onclick="verLegal('cookies')">Uso de cookies</span>
-
-    </div>
+<style>
+/* Pie estándar Invictum v1 · sin versión visible · sin WhatsApp */
+.iv-foot{--navy:#0d1b2a;--fg:#e9edf2;--mut:#9aa7b5;--line:#24384d;font-family:'DM Sans',system-ui,sans-serif;line-height:1.55}
+.iv-foot .cta{background:var(--s-bg);color:#14202e;padding:2.4rem 1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem}
+.iv-foot .cta h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.1;margin:0;max-width:22ch}
+.iv-foot .cta p{margin:.4rem 0 0;font-size:.9rem;color:#46515c}
+.iv-foot .btn-cta{background:var(--s-btn);color:var(--s-on);padding:.8rem 1.3rem;border-radius:3px;font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.iv-foot footer.ft{background:var(--navy);color:var(--fg);border-top:3px solid var(--s-acc);font-size:.84rem}
+.iv-foot .ft-in{padding:2.2rem 1.5rem 1.4rem;max-width:1200px;margin:0 auto}
+.iv-foot .ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1.1fr 1.2fr;gap:2rem}
+.iv-foot .ft-grid>*{min-width:0}
+.iv-foot .logo{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.5rem;font-weight:600;display:flex;align-items:center;gap:.55rem;margin:0 0 .6rem}
+.iv-foot .logo svg{width:1.5rem;height:1.5rem;flex:none}
+.iv-foot .tag{color:var(--mut);max-width:30ch;margin:0}
+.iv-foot h3{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0 0 .8rem;font-weight:700}
+.iv-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.iv-foot a{color:var(--fg);text-decoration:none}
+.iv-foot a:hover,.iv-foot a:focus-visible{text-decoration:underline;text-decoration-color:var(--s-acc);text-underline-offset:4px}
+.iv-foot .here{color:var(--mut)}.iv-foot .here b{font-weight:500;color:var(--fg)}
+.iv-foot .here small{display:inline-block;margin-left:.4rem;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--s-acc);border:1px solid var(--s-acc);padding:0 .3rem;border-radius:2px}
+.iv-foot .disc{border-top:1px solid var(--line);margin:1.8rem 0 0;padding-top:1rem;color:var(--mut);font-size:.76rem;max-width:90ch}
+.iv-foot .legal{border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 1.5rem;font-size:.76rem;color:var(--mut)}
+.iv-foot .legal nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}.iv-foot .legal a{color:var(--mut)}
+.iv-foot .foot-ctrl{display:flex;align-items:center;gap:10px;margin-left:auto}
+@media(max-width:860px){.iv-foot .ft-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.iv-foot .ft-grid{grid-template-columns:1fr}.iv-foot .cta{padding:1.8rem 1rem}.iv-foot .ft-in{padding-inline:1rem}}
+</style>
+<div class="iv-foot" style="--s-bg:#e1ebe3;--s-acc:#2a9d8f;--s-btn:#1d6161;--s-on:#ffffff">
+<div class="cta">
+  <div>
+    <h2>Reciba solo lo que pasó la validación</h2>
+    <p>Gratis, anónimo y solo trabajo técnico minero.</p>
   </div>
-  <div class="foot-bot">
-    <p>© 2026 MANTEWORK · Empleos Minería &amp; Mantenimiento · Chile · Ley 21.719</p>
-    <div style="display:flex;align-items:center;gap:14px">
-      <button id="btn-instalar" onclick="instalarApp()" style="display:none;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--gold);background:rgba(196,160,74,.1);border:1px solid rgba(196,160,74,.3);border-radius:6px;padding:5px 12px;cursor:pointer">📱 Instalar app</button>
-      <button id="btn-ver-version" onclick="verVersiones()" title="Historial de versiones" style="font-size:11.5px;color:#5A7A9E;background:none;border:none;cursor:pointer;letter-spacing:.04em;transition:.2s;padding:4px 8px" onmouseover="this.style.color='#b8975a'" onmouseout="this.style.color='#5A7A9E'">v…</button>
-      <button class="admin-trigger" onclick="openLogin('admin')" title="Administración">⚙</button>
+  <a class="btn-cta" href="mailto:contacto@invictum.cl?subject=Consulta%20desde%20mantework.com">Unirme al canal</a>
+</div>
+<footer class="ft">
+  <div class="ft-in">
+    <div class="ft-grid">
+      <div>
+        <p class="logo">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2 21 7v10l-9 5-9-5V7Z" fill="none" stroke="#2a9d8f" stroke-width="2"/>
+            <path d="M12 7l4.5 2.5v5L12 17l-4.5-2.5v-5Z" fill="#2a9d8f"/>
+          </svg>ManteWork</p>
+        <p class="tag">Portal de validación del canal de empleos técnicos mineros de Chile.</p>
+      </div>
+      <div>
+        <h3>Este sitio</h3>
+        <ul>
+          <li><a href="#" onclick="go('home');return false">Inicio</a></li>
+          <li><a href="#" onclick="go('especialidades');return false">Especialidades técnicas</a></li>
+          <li><a href="#" onclick="go('publicar');return false">Publicar aviso</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ecosistema Invictum</h3>
+        <ul>
+          <li><a href="https://www.invictum.cl" target="_blank" rel="noopener">Invictum SPA</a></li>
+          <li><a href="https://www.invictumtraining.com" target="_blank" rel="noopener">Invictum Training</a></li>
+          <li class="here"><b>ManteWork</b><small>Estás aquí</small></li>
+          <li><a href="https://binocular3d.com" target="_blank" rel="noopener">Binocular3D</a></li>
+          <li><a href="https://fatalitycheck.com" target="_blank" rel="noopener">FatalityCheck</a></li>
+          <li><a href="https://www.ptscheck.com" target="_blank" rel="noopener">PTSCheck</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <ul>
+          <li><a href="mailto:contacto@invictum.cl">contacto@invictum.cl</a></li>
+          <li><a href="tel:+56965945170">+56 9 6594 5170</a></li>
+          <li class="here">Chile · Sector minero</li>
+        </ul>
+      </div>
+    </div>
+    <p class="disc">Los datos personales se tratan según la Política de privacidad. Todo aviso pasa por validación técnica antes de publicarse.</p>
+    <div class="legal">
+      <span>© 2026 Invictum SPA · ManteWork. Todos los derechos reservados.</span>
+      <nav>
+        <a href="#" onclick="verLegal('privacidad');return false">Privacidad y cookies</a>
+        <a href="#" onclick="verLegal('terminos');return false">Términos de uso</a>
+        <a href="#" onclick="verLegal('contenidos');return false">Política de contenidos</a>
+        <a href="#" onclick="var b=document.getElementById('cookieBanner');if(b){b.classList.add('show')}return false">Configurar cookies</a>
+      </nav>
+      <div class="foot-ctrl">
+        <button id="btn-instalar" onclick="instalarApp()" style="display:none;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--s-acc);background:rgba(42,157,143,.12);border:1px solid rgba(42,157,143,.3);border-radius:4px;padding:4px 10px;cursor:pointer">📱 Instalar app</button>
+        <button id="btn-ver-version" onclick="verVersiones()" title="Historial de versiones" style="font-size:11px;color:var(--mut);background:none;border:none;cursor:pointer;letter-spacing:.04em;transition:.2s;padding:3px 6px" onmouseover="this.style.color='#2a9d8f'" onmouseout="this.style.color='var(--mut)'">v…</button>
+        <button class="admin-trigger" onclick="openLogin('admin')" title="Administración" style="background:none;border:none;cursor:pointer;color:var(--mut);font-size:14px;padding:3px 6px">⚙</button>
+      </div>
     </div>
   </div>
 </footer>
+</div>
 
 <!-- ══ MODAL LOGIN / SOLICITUD ══ -->
 <div class="modal-bg" id="modal-login">
@@ -1831,7 +1888,7 @@ function cerrarLegal(){ document.getElementById('modal-legal').classList.remove(
 // ══════════════════════════════════════════════
 // CONTROL DE VERSIONES
 // ══════════════════════════════════════════════
-const APP_VERSION = '3.19.0';
+const APP_VERSION = '3.19.2';
 
 // Escapa HTML para prevenir XSS al interpolar datos de usuario en innerHTML
 function esc(s){
@@ -1843,6 +1900,8 @@ function esc(s){
 
 const VERSIONES = [
   { v:'3.18.11', fecha:'22-08-2026', cambios:['Botón de versión ahora muestra siempre la versión real: el texto se inyecta dinámicamente desde APP_VERSION al cargar la página — antes estaba hardcodeado en el HTML y quedaba desfasado con cada actualización']},
+  { v:'3.19.2', fecha:'30-11-2026', cambios:['Pie de página estándar Invictum v1: reemplaza footer anterior por el sistema unificado del ecosistema Invictum. Incluye banda CTA verde suave (#e1ebe3), footer navy con borde acento verde (#2a9d8f), grid 4 columnas (ManteWork, Este sitio, Ecosistema Invictum, Contacto), navegación del ecosistema (invictum.cl, invictumtraining.com, binocular3d.com, fatalitycheck.com, ptscheck.com) con marca "Estás aquí" en ManteWork, tipografía Cormorant Garamond (serif 600) + DM Sans, enlaces legales conservados (privacidad, términos, contenidos, configurar cookies), controles admin/versiones integrados en la barra legal. Colores variables CSS: --s-bg:#e1ebe3 --s-acc:#2a9d8f --s-btn:#1d6161 --s-on:#ffffff.'] },
+{ v:'3.19.1', fecha:'29-11-2026', cambios:['Categorización de avisos v12: se agrega campo "categoria" a cada aviso al cargar desde Excel (prompt v12, columna 10). 9 categorías validadas en 1.080 avisos: MECÁNICOS, ELÉCTRICOS & INSTRUMENTISTAS, SUPERVISORES · MANTENIMIENTO, METALURGIA & PROCESOS, OPERADORES MINA, SUPERVISORES · OPERACIONES, CONFIABILIDAD & PREDICTIVO, PLANIFICACIÓN, PROYECTOS & COMISIONAMIENTO. Campo se guarda/carga con el pack jsonb — sin cambios de arquitectura. Columna categoria + constraint + index agregados en Supabase.'] },
   { v:'3.19.0', fecha:'22-11-2026', cambios:['Rebrand visual completo — Manual de Normas Gráficas Invictum v2.15: fondo dominante verde suave #e1ebe3 (antes crema), acento único verde #2a9d8f, texto-acento en claro #1d6161 (verde 700, contraste 6.6:1 AA), oro #b8975a reservado al símbolo y superficies navy, hero con fondo verde suave (navy SOLO en nav, franja de cifras y footer), símbolo tres hexágonos concéntricos SVG, wordmark Mante-blanco + Work-verde sobre navy, todos los botones y acentos UI migrados a verde, sin emojis, íconos SVG lineales'] },
   { v:'3.18.34', fecha:'18-10-2026', cambios:['Cierre definitivo del caso «otros computadores muestran el aviso demo»: el fix v3.18.32 era insuficiente porque el auto-guardado de cada render renovaba el sello de tiempo local en cada visita — un navegador contaminado (como Edge tras la semana del bug) volvía a ganarle a la nube eternamente. Tres cambios: (1) el sello de «trabajo local» ahora se escribe solo cuando un usuario LOGUEADO edita — el visitante anónimo nunca lo renueva; (2) el pack local registra si fue guardado con sesión, y solo ese cuenta como copia que la guardia anti-pérdida defiende o que bloquea el snapshot de respaldo; (3) migración desintoxicante automática: al cargar, un pack local sin sesión pierde su sello y la nube vuelve a mandar — todos los navegadores contaminados estas semanas se arreglan solos al recargar, sin acción del visitante. La protección original de v3.17.3 (trabajo del admin vs nube pausada) queda intacta'] },
   { v:'3.18.32', fecha:'11-10-2026', cambios:['CAUSA RAÍZ encontrada y corregida (reproducida en navegador simulado con la nube respondiendo): la guardia anti-pérdida de v3.17.3 se disparaba contra sí misma en cada visitante nuevo — el auto-guardado del render inicial (seed demo) marcaba un timestamp «ahora» que siempre ganaba al de la nube, la nube era rechazada y el visitante quedaba viendo 1 aviso de demostración en vez del catálogo. Presente desde hace semanas en todo computador nuevo; invisible para el administrador porque el sitio lo lleva directo al panel, nunca al home. La guardia ahora solo defiende una copia local que existía ANTES de la carga actual; el caso legítimo que protege (trabajo del admin más nuevo que una nube pausada) sigue intacto'] },
@@ -2855,6 +2914,10 @@ function cargarExcelAvisos(fileArg, onDone, acum){
          ['commodity',['commodity']],
          ['obs',['observaciones de mercado','observaciones']]
         ].forEach(([k,noms])=>{ const v=_col(f,noms); if(v) mercado[k]=sanitiza(v).slice(0,300); });
+        // Categoría v12: leer desde columna 'categoria' del xlsx (prompt v12 col 10)
+        const CATS_VALIDAS = ['MECÁNICOS','ELÉCTRICOS & INSTRUMENTISTAS','SUPERVISORES · MANTENIMIENTO','METALURGIA & PROCESOS','OPERADORES MINA','SUPERVISORES · OPERACIONES','CONFIABILIDAD & PREDICTIVO','PLANIFICACIÓN','PROYECTOS & COMISIONAMIENTO'];
+        const catRaw = _col(f, ['categoria','categoría','category']).trim().toUpperCase();
+        const categoria = CATS_VALIDAS.includes(catRaw) ? catRaw : undefined;
         DB.avisos.push({
           id: Date.now() + Math.floor(Math.random()*1000) + creados,
           cargo: sanitiza(cargo), empresa: (window._bulkClienteEmpresa ? window._bulkClienteEmpresa : sanitiza(empresa)),
@@ -2870,6 +2933,7 @@ function cargarExcelAvisos(fileArg, onDone, acum){
           idSolicitud: _col(f,['id solicitud','id','id de solicitud','requisition id','folio','id puesto','id de puesto']),
           fechaCreacion:new Date(), fechaAprobacion:null, badge:'gold',
           verEmpresa:true, verFaena:true, fuente:(window._bulkClienteEmpresa ? 'Excel cliente' : 'Carga Excel'),
+          categoria: categoria,
           mercado: Object.keys(mercado).length ? mercado : undefined
         });
         creados++;
