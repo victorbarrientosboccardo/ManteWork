@@ -2024,7 +2024,7 @@ function cerrarLegal(){ document.getElementById('modal-legal').classList.remove(
 // ══════════════════════════════════════════════
 // CONTROL DE VERSIONES
 // ══════════════════════════════════════════════
-const APP_VERSION = '3.21.0';
+const APP_VERSION = '3.22.0';
 
 // Escapa HTML para prevenir XSS al interpolar datos de usuario en innerHTML
 function esc(s){
@@ -2036,6 +2036,7 @@ function esc(s){
 
 const VERSIONES = [
   { v:'3.18.11', fecha:'22-08-2026', cambios:['Botón de versión ahora muestra siempre la versión real: el texto se inyecta dinámicamente desde APP_VERSION al cargar la página — antes estaba hardcodeado en el HTML y quedaba desfasado con cada actualización']},
+  { v:'3.22.0', fecha:'06-12-2026', cambios:['Número correlativo en cada aviso: badge circular navy/gold con el número de posición (1, 2, 3…) en la esquina superior derecha de cada tarjeta del sitio web público y de cada fila del panel admin — mismo número en ambas vistas (orden: más reciente primero). Permite identificar rápidamente «el aviso #3» sin necesitar el código MNT completo.'] },
   { v:'3.21.0', fecha:'06-12-2026', cambios:['Analítica de Datos: nuevo panel «Estudio Mercado Laboral Gran Minería 2026» — presentación interactiva tipo PowerPoint de 16 slides integrada directamente en la pestaña Analítica. Muestra 667 avisos únicos analizados (Ago–Oct 2026), grupos ocupacionales vs EFLM, evolución temporal P1–P7, distribución regional, top empleadores, perfiles emergentes (SAP PM, autonomía/CIO), subsector litio, tech y diversidad, condiciones laborales, 6 recomendaciones estratégicas y veredicto vs EFLM 2025–2034. Autor: Víctor Barrientos Boccardo, Invictum SPA.'] },
   { v:'3.20.0', fecha:'06-12-2026', cambios:['Optimizaciones panel admin: (1) Banner rojo 🚨 de alertas inmediatas visible en TODOS los tabs — se activa automáticamente cuando hay avisos que vencen HOY, con links directos a Avisos; (2) Tabs reducidos de 5 a 4 — Clientes enrolados y Enrolar nueva empresa unificados en un solo tab "🏢 Clientes" con vista lista/formulario toggled (botón + Enrolar nueva empresa y ← Volver a la lista); (3) Filtro de búsqueda en sección Histórico — input inline para filtrar por cargo o empresa sin scroll; (4) Acceso rápido "📤 Cargar avisos desde Excel" como tarjeta destacada al tope del tab Avisos (antes enterrado en Captación); (5) KPI "Nuevos este mes" renombrado con tooltip explicativo para evitar confusión cuando todas las cargas son históricas.'] },
   { v:'3.19.2', fecha:'30-11-2026', cambios:['Pie de página estándar Invictum v1: reemplaza footer anterior por el sistema unificado del ecosistema Invictum. Incluye banda CTA verde suave (#e1ebe3), footer navy con borde acento verde (#2a9d8f), grid 4 columnas (ManteWork, Este sitio, Ecosistema Invictum, Contacto), navegación del ecosistema (invictum.cl, invictumtraining.com, binocular3d.com, fatalitycheck.com, ptscheck.com) con marca "Estás aquí" en ManteWork, tipografía Cormorant Garamond (serif 600) + DM Sans, enlaces legales conservados (privacidad, términos, contenidos, configurar cookies), controles admin/versiones integrados en la barra legal. Colores variables CSS: --s-bg:#e1ebe3 --s-acc:#2a9d8f --s-btn:#1d6161 --s-on:#ffffff.'] },
@@ -5074,7 +5075,7 @@ function renderPublico(){
   activos.sort((a,b)=>(b.fechaAprobacion||0)-(a.fechaAprobacion||0));
   if(!activos.length){ lista.innerHTML=''; vacio.style.display='block'; return; }
   vacio.style.display='none';
-  lista.innerHTML = activos.map(a=>{
+  lista.innerHTML = activos.map((a,i)=>{
     const dias = diasRest(a.fechaAprobacion);
     const hace = a.fechaAprobacion?Math.floor((Date.now()-a.fechaAprobacion.getTime())/(1000*3600*24)):0;
     const haceStr = hace===0?'Publicado hoy':hace===1?'Hace 1 día':`Hace ${hace} días`;
@@ -5082,7 +5083,7 @@ function renderPublico(){
     const vFae = a.verFaena!==false;
     const empTxt = esc(vEmp ? a.empresa : 'Empresa del sector minero');
     const ubiTxt = esc(vFae ? ([a.lugar,a.ciudad].filter(Boolean).join(', ')||a.region) : a.region);
-    return `<div class="aviso">
+    return `<div class="aviso" style="position:relative">
       <div class="av-left">
         <div class="av-num">${nroSeg(a.id)} · Aviso validado MANTEWORK${(a.fechaAprobacion && (Date.now()-a.fechaAprobacion.getTime())<48*36e5)?' · <span style="background:var(--green);color:#fff;font-size:10px;font-weight:800;letter-spacing:.06em;padding:2px 8px;border-radius:100px">NUEVO</span>':''} <button onclick="compartirAviso(${a.id})" title="Compartir por WhatsApp" style="float:right;background:none;border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:12px;cursor:pointer;color:var(--navy)">Compartir ↗</button></div>
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap">
@@ -5098,6 +5099,7 @@ function renderPublico(){
         ${_plazoPostular(a)}
         ${_btnPostular(a)}
       </div>
+      <div style="position:absolute;top:10px;right:12px;background:var(--navy);color:var(--gold);font-size:11px;font-weight:800;min-width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;letter-spacing:0;line-height:1;padding:0 5px;box-shadow:0 1px 4px rgba(0,0,0,.18)">${i+1}</div>
     </div>`;
   }).join('');
 }
@@ -5333,14 +5335,17 @@ function renderAdmin(){
     </div>`).join('');}
 
   const al=document.getElementById('activos-list'); const av=document.getElementById('activos-vacio');
+  // El orden de activ es el mismo que el sitio público: más recientes primero.
+  activ.sort((a,b)=>(b.fechaAprobacion||0)-(a.fechaAprobacion||0));
   if(!activ.length){al.innerHTML='';av.style.display='block';}
   else{av.style.display='none';
-    al.innerHTML=activ.map(a=>{const d=diasRest(a.fechaAprobacion);
+    al.innerHTML=activ.map((a,i)=>{const d=diasRest(a.fechaAprobacion);
     const cli=CLIENTES.find(c=>c.empresa===a.empresa);
     const esGratuito = a.plan==='Gratuito' || (cli && cli.sinCobro);
     const _fpub = a.fechaAprobacion ? new Date(a.fechaAprobacion) : null;
     const _fpubStr = _fpub ? _fpub.toLocaleDateString('es-CL',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric',timeZone:'America/Santiago'})+' '+_fpub.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'America/Santiago'}) : '—';
-    return`<div class="arow arow-activo fila-activo" id="ar-${a.id}" data-id="${a.id}">
+    return`<div class="arow arow-activo fila-activo" id="ar-${a.id}" data-id="${a.id}" style="position:relative">
+      <div style="position:absolute;top:8px;right:10px;background:var(--navy);color:var(--gold);font-size:11px;font-weight:800;min-width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;letter-spacing:0;line-height:1;padding:0 4px;z-index:1" title="Correlativo en sitio web">${i+1}</div>
       <div class="arow-info"><div class="arow-cargo"><input type="checkbox" class="selcanal" data-id="${a.id}" onchange="actualizarBoletinBtn()" style="margin-right:7px;vertical-align:-1px">${esc(a.cargo)} <span style="font-size:10px;font-weight:400;color:#9CA3AF;letter-spacing:0;vertical-align:1px" title="Publicado en sitio web">${_fpubStr}</span>${_postulacionCerrada(a)?` <span style="background:var(--red);color:#fff;font-size:10px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:100px;vertical-align:2px" title="La fecha de cierre de postulación ya pasó — el sitio dejó de mostrarlo automáticamente. Ciérralo (o elimínalo) y recuerda borrar el mensaje en WhatsApp.">⏰ POSTULACIÓN CERRADA</span>`:''}${esGratuito?` <span style="background:#7C6BAE;color:#fff;font-size:10px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:100px;vertical-align:2px" title="Publicado durante el período de prueba gratuita — visible solo para el administrador">GRATUITO</span>`:''}</div><div class="arow-det">${nroSeg(a.id)} · ${esc(a.empresa)} · ${a.region} · Plan ${a.plan}${a.fuente?` · <span style="color:#2a9d8f;font-weight:600">🌐 ${a.fuente}</span>`:''}${a.nReenvios?` · <span style="color:#7C6BAE;font-weight:600">↺ Reenviado ${a.nReenvios}×</span>`:''}${a.publicadoCanal?` · <span style="color:#2a9d8f;font-weight:700" title="Copiado al boletín el ${new Date(a.publicadoCanal).toLocaleDateString('es-CL')}">📣 Publicado en canal</span>`:` · <span style="color:#B8860B;font-weight:600">⏳ Falta publicar en canal</span>`}${a.editadoPorAdmin?` · <span style="color:#1A5C9E;font-weight:600" title="Última edición: ${a.fechaEdicion?a.fechaEdicion.toLocaleString('es-CL'):''}">✎ Editado ${a.nEdiciones}×</span>`:''}</div></div>
       <span class="badge bg-green">Activo</span>
       ${d!==null?`<span class="arow-dias ${diasClass(d)}">${diasLabel(d)}</span>`:''}
